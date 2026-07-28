@@ -2,6 +2,7 @@ package com.backend.MCP.Server.Demo.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
@@ -10,7 +11,9 @@ import java.util.List;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @Entity(name = "Product")
+@Table(name = "products")
 public class Product {
 
     @Id
@@ -29,9 +32,13 @@ public class Product {
     @Column(nullable = false)
     private Integer stock;
 
-
-    // Optional: Bidirectional mapping
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Purchase> purchases = new ArrayList<>();
 
+    public Product(String name, BigDecimal price, String currency, Integer stock) {
+        this.name = name;
+        this.price = price;
+        this.currency = (currency == null || currency.isBlank()) ? "MMK" : currency;
+        this.stock = stock;
+    }
 }
